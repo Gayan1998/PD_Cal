@@ -1,0 +1,17 @@
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Environment files (keep template but not actual credentials)
+.env
+
+# Uploaded files (if you add file upload feature)
+uploads/

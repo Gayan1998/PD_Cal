@@ -1,0 +1,48 @@
+# Production .htaccess for Backend
+# Optimized for shared hosting
+
+# Disable error display in production (IMPORTANT!)
+php_flag display_errors off
+php_value error_reporting 0
+
+# Log errors instead
+php_flag log_errors on
+php_value error_log error.log
+
+# Allow .htaccess overrides
+Options -Indexes
+
+# CORS Headers for API
+<IfModule mod_headers.c>
+    # Set CORS headers dynamically based on origin
+    # TODO: Update with your production domain
+    SetEnvIf Origin "^https?://(www\.)?(cal)\.prpl\.com\.au$" CORS_ALLOWED_ORIGIN=$0
+    
+    # Remove or comment out localhost for production
+    # SetEnvIf Origin "^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$" CORS_ALLOWED_ORIGIN=$0
+    
+    Header always set Access-Control-Allow-Origin "%{CORS_ALLOWED_ORIGIN}e" env=CORS_ALLOWED_ORIGIN
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Allow-Credentials "true"
+    Header always set Vary "Origin"
+</IfModule>
+
+# Handle OPTIONS preflight requests
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+</IfModule>
+
+# Security: Prevent access to sensitive files
+<FilesMatch "\.(log|sql|md|env|ini|sh)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to config directory via browser
+<Files "config/*.php">
+    Order allow,deny
+    Deny from all
+</Files>

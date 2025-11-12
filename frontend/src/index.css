@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-700 transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+  }
+  
+  .label {
+    @apply block text-sm font-semibold text-gray-700 mb-2;
+  }
+}
+
+/* Print Styles for Professional One-Page Report */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 15mm 10mm 15mm;
+  }
+
+  /* Hide non-essential elements */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Only show the calculator container */
+  .max-w-6xl, .max-w-6xl * {
+    visibility: visible;
+  }
+
+  .max-w-6xl {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Hide header, buttons, and form elements */
+  .text-center.mb-8,
+  button,
+  form,
+  .lg\:col-span-2,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  /* Print Header with Branding */
+  .max-w-6xl::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 60px;
+    background-image: url('https://prpl.com.au/wp-content/uploads/2018/06/Purple_eng.png');
+    background-size: auto 50px;
+    background-repeat: no-repeat;
+    background-position: center left;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+
+  /* Print Footer with Contact Info */
+  .max-w-6xl::after {
+    content: 'Phone: 1300 62 4020  |  Email: info@PRPL.com.au  |  Web: www.prpl.com.au';
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 2px solid #7c3aed;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4b5563;
+    page-break-before: avoid;
+  }
+
+  /* Disclaimer section */
+  .lg\:col-span-1::after {
+    content: 'DISCLAIMER: These values are theoretical and are provided for estimation purposes only. Actual results will vary depending on application conditions.';
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 15px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    font-size: 10px;
+    font-style: italic;
+    color: #92400e;
+    line-height: 1.4;
+    page-break-inside: avoid;
+  }
+
+  /* Show timestamp in print */
+  .print-timestamp {
+    display: block !important;
+    visibility: visible !important;
+    text-align: right !important;
+    font-size: 10px !important;
+    color: #6b7280 !important;
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+
+  /* Show only result card */
+  .lg\:col-span-1 {
+    display: block !important;
+    position: static !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Make sure result card is visible */
+  .lg\:col-span-1 > .card {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .lg\:col-span-1 * {
+    visibility: visible !important;
+  }
+
+  /* Card styling for print */
+  .lg\:col-span-1 .card {
+    display: block !important;
+    visibility: visible !important;
+    border: 2px solid #7c3aed !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    padding: 15px 20px !important;
+    margin-bottom: 10px !important;
+    background: white !important;
+  }
+
+  /* Ensure all card content is visible */
+  .lg\:col-span-1 .card > * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Result card title */
+  .lg\:col-span-1 .card > h3 {
+    display: none !important;
+  }
+
+  /* Add "Pressure Drop Calculation Report" title */
+  .lg\:col-span-1::before {
+    content: 'PRESSURE DROP CALCULATION REPORT';
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+    page-break-after: avoid;
+  }
+
+  /* Result sections must be visible */
+  .text-center {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Pressure drop label */
+  .text-gray-600.text-sm {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Pressure drop value styling */
+  .text-5xl {
+    display: block !important;
+    visibility: visible !important;
+    font-size: 42px !important;
+    color: #7c3aed !important;
+    margin: 12px 0 !important;
+  }
+
+  /* Unit display */
+  .text-lg {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Critical warning styling */
+  .bg-red-50 {
+    display: block !important;
+    visibility: visible !important;
+    background-color: #fee2e2 !important;
+    border: 2px solid #dc2626 !important;
+    padding: 12px !important;
+    margin-bottom: 15px !important;
+    page-break-inside: avoid;
+  }
+
+  .bg-red-50 * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .bg-red-50 svg {
+    display: inline-block !important;
+  }
+
+  .bg-red-50 .flex {
+    display: flex !important;
+  }
+
+  /* Details section */
+  .border-t {
+    display: block !important;
+    visibility: visible !important;
+    border-top: 1px solid #d1d5db !important;
+    padding-top: 15px !important;
+    margin-top: 15px !important;
+  }
+
+  .border-t * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .border-t h4 {
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #1f2937 !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Details rows */
+  .space-y-2 {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .space-y-2 > div {
+    display: flex !important;
+    visibility: visible !important;
+    padding: 6px 0 !important;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .space-y-2 > div:last-child {
+    border-bottom: none;
+  }
+
+  .flex.justify-between {
+    display: flex !important;
+    justify-content: space-between !important;
+    visibility: visible !important;
+  }
+
+  .flex.justify-between > * {
+    display: inline !important;
+    visibility: visible !important;
+  }
+
+  /* Text sizing for details */
+  .text-xs {
+    font-size: 11px !important;
+  }
+
+  .text-sm {
+    font-size: 12px !important;
+  }
+
+  /* Ensure good print colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Prevent page breaks in critical sections */
+  .text-center.py-12,
+  .space-y-2,
+  .bg-purple-50 {
+    page-break-inside: avoid;
+  }
+
+  /* Make sure all text content is visible */
+  p, span, div {
+    visibility: visible !important;
+  }
+
+  /* SVG icons */
+  svg {
+    visibility: visible !important;
+  }
+
+  /* Ensure main result container is visible */
+  .lg\:col-span-1 > div {
+    display: block !important;
+    visibility: visible !important;
+  }
+}
+
+
+

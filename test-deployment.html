@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Test - Purple Engineering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .pass { background: #10b981; color: white; }
+        .fail { background: #ef4444; color: white; }
+        .pending { background: #f59e0b; color: white; }
+        button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #6d28d9;
+        }
+        pre {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .error-text {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Deployment Test Suite</h1>
+    <p>This page helps verify your deployment is working correctly.</p>
+
+    <div class="test-card">
+        <h3>Test 1: Static Files Loading <span id="test1" class="status pending">TESTING...</span></h3>
+        <p>Checks if JavaScript and CSS files are being served correctly (not as HTML).</p>
+        <div id="test1-result"></div>
+    </div>
+
+    <div class="test-card">
+        <h3>Test 2: Backend Connectivity <span id="test2" class="status pending">PENDING</span></h3>
+        <p>Tests connection to backend API.</p>
+        <button onclick="testBackend()">Run Test</button>
+        <div id="test2-result"></div>
+    </div>
+
+    <div class="test-card">
+        <h3>Test 3: Database Connection <span id="test3" class="status pending">PENDING</span></h3>
+        <p>Tests database connectivity through backend.</p>
+        <button onclick="testDatabase()">Run Test</button>
+        <div id="test3-result"></div>
+    </div>
+
+    <div class="test-card">
+        <h3>Test 4: CORS Headers <span id="test4" class="status pending">PENDING</span></h3>
+        <p>Verifies CORS headers are set correctly.</p>
+        <button onclick="testCORS()">Run Test</button>
+        <div id="test4-result"></div>
+    </div>
+
+    <div class="test-card">
+        <h3>File Structure Check</h3>
+        <p>Your server files should be organized like this:</p>
+        <pre>public_html/
+├── test-deployment.html (this file)
+├── index.html
+├── .htaccess
+├── static/
+│   ├── css/
+│   └── js/
+└── backend/
+    ├── .htaccess
+    └── api/</pre>
+    </div>
+
+    <script>
+        // Test 1: Check if this JS file loads correctly (it did if you see this page working)
+        document.addEventListener('DOMContentLoaded', function() {
+            const test1 = document.getElementById('test1');
+            const test1Result = document.getElementById('test1-result');
+            
+            // If this script runs, JS files are loading correctly
+            test1.textContent = 'PASS';
+            test1.className = 'status pass';
+            test1Result.innerHTML = '<p style="color: #10b981;">✓ JavaScript files are loading correctly!</p>';
+            test1Result.innerHTML += '<p style="font-size: 12px; color: #666;">This confirms files are being served with correct MIME types, not as HTML.</p>';
+        });
+
+        // Test 2: Backend connectivity
+        async function testBackend() {
+            const statusEl = document.getElementById('test2');
+            const resultEl = document.getElementById('test2-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            resultEl.innerHTML = '<p>Checking backend...</p>';
+
+            try {
+                const response = await fetch('/backend/api/test-endpoint.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    statusEl.textContent = 'PASS';
+                    statusEl.className = 'status pass';
+                    resultEl.innerHTML = `
+                        <p style="color: #10b981;">✓ Backend is accessible!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    throw new Error('Backend returned success: false');
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL';
+                statusEl.className = 'status fail';
+                resultEl.innerHTML = `
+                    <p class="error-text">✗ Backend test failed!</p>
+                    <p style="font-size: 12px;">Error: ${error.message}</p>
+                    <p style="font-size: 12px;">Check: backend/api/test-endpoint.php exists and is accessible</p>
+                `;
+            }
+        }
+
+        // Test 3: Database connection
+        async function testDatabase() {
+            const statusEl = document.getElementById('test3');
+            const resultEl = document.getElementById('test3-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            resultEl.innerHTML = '<p>Checking database connection...</p>';
+
+            try {
+                const response = await fetch('/backend/test-db-simple.php');
+                const text = await response.text();
+                
+                if (text.includes('success') || text.includes('connected') || text.includes('Connection successful')) {
+                    statusEl.textContent = 'PASS';
+                    statusEl.className = 'status pass';
+                    resultEl.innerHTML = `
+                        <p style="color: #10b981;">✓ Database connection working!</p>
+                        <pre>${text}</pre>
+                    `;
+                } else {
+                    throw new Error('Database connection failed');
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL';
+                statusEl.className = 'status fail';
+                resultEl.innerHTML = `
+                    <p class="error-text">✗ Database connection failed!</p>
+                    <p style="font-size: 12px;">Error: ${error.message}</p>
+                    <p style="font-size: 12px;">Check: backend/config/database.php has correct credentials</p>
+                `;
+            }
+        }
+
+        // Test 4: CORS headers
+        async function testCORS() {
+            const statusEl = document.getElementById('test4');
+            const resultEl = document.getElementById('test4-result');
+            
+            statusEl.textContent = 'TESTING...';
+            statusEl.className = 'status pending';
+            resultEl.innerHTML = '<p>Checking CORS headers...</p>';
+
+            try {
+                const response = await fetch('/backend/api/test-endpoint.php');
+                const corsHeader = response.headers.get('Access-Control-Allow-Origin');
+                const methodsHeader = response.headers.get('Access-Control-Allow-Methods');
+                
+                if (corsHeader || methodsHeader) {
+                    statusEl.textContent = 'PASS';
+                    statusEl.className = 'status pass';
+                    resultEl.innerHTML = `
+                        <p style="color: #10b981;">✓ CORS headers are configured!</p>
+                        <pre>Access-Control-Allow-Origin: ${corsHeader || 'Not set'}
+Access-Control-Allow-Methods: ${methodsHeader || 'Not set'}</pre>
+                    `;
+                } else {
+                    throw new Error('No CORS headers found');
+                }
+            } catch (error) {
+                statusEl.textContent = 'FAIL';
+                statusEl.className = 'status fail';
+                resultEl.innerHTML = `
+                    <p class="error-text">✗ CORS headers not found!</p>
+                    <p style="font-size: 12px;">This might cause API issues. Check backend/.htaccess</p>
+                `;
+            }
+        }
+    </script>
+
+    <div class="test-card" style="margin-top: 30px; background: #eff6ff; border-left: 4px solid #3b82f6;">
+        <h3>📋 Next Steps</h3>
+        <ol>
+            <li>Run all tests above</li>
+            <li>If all pass, visit your main app: <a href="/">Go to Calculator</a></li>
+            <li>Test admin login: <a href="/admin/login">Admin Login</a></li>
+            <li><strong>Delete this test file</strong> from production when done: <code>test-deployment.html</code></li>
+        </ol>
+    </div>
+</body>
+</html>

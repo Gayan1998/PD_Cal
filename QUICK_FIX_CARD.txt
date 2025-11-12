@@ -1,0 +1,84 @@
+╔══════════════════════════════════════════════════════════════╗
+║          🔥 QUICK FIX - Admin Page Refresh Error           ║
+╚══════════════════════════════════════════════════════════════╝
+
+ERROR:
+"MIME type 'text/html' is not valid JavaScript MIME type"
+When refreshing on /admin page
+
+ROOT CAUSE:
+Build uses relative paths (./static/) instead of absolute (/static/)
+Browser tries to load from /admin/static/ instead of /static/
+
+═══════════════════════════════════════════════════════════════
+
+✅ THE FIX (Already Done):
+
+Your deployment_package/ now has:
+✅ index.html with ABSOLUTE paths (/static/js/...)
+✅ Enhanced .htaccess with multiple protections
+✅ Proper MIME type declarations
+
+═══════════════════════════════════════════════════════════════
+
+🚀 UPLOAD THESE 3 FILES (MUST REPLACE):
+
+1. deployment_package/.htaccess      → public_html/.htaccess
+2. deployment_package/index.html     → public_html/index.html
+3. deployment_package/static/*       → public_html/static/*
+
+═══════════════════════════════════════════════════════════════
+
+⚡ AFTER UPLOAD:
+
+1. Clear browser cache: Ctrl + Shift + R
+2. Visit: https://cal.prpl.com.au/admin
+3. REFRESH the page (F5) multiple times
+4. Should work without errors! ✅
+
+═══════════════════════════════════════════════════════════════
+
+🧪 VERIFY:
+
+Open deployment_package/index.html in text editor:
+
+✅ SHOULD SEE:    src="/static/js/main.xxx.js"
+❌ SHOULD NOT SEE: src="./static/js/main.xxx.js"
+
+═══════════════════════════════════════════════════════════════
+
+🔍 TEST ON SERVER:
+
+Visit directly: https://cal.prpl.com.au/static/js/main.244d1c8f.js
+
+✅ Shows JavaScript code  = Fixed!
+❌ Shows HTML            = .htaccess not uploaded
+
+═══════════════════════════════════════════════════════════════
+
+📚 DETAILED GUIDES:
+
+• FINAL_FIX_SUMMARY.md     - Quick overview
+• ADMIN_REFRESH_FIX.md     - Complete explanation
+• DEPLOYMENT_CHECKLIST.md  - Full deployment steps
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ COMMON MISTAKE:
+
+Forgetting to clear browser cache!
+Old files are cached - MUST hard refresh: Ctrl+Shift+R
+
+═══════════════════════════════════════════════════════════════
+
+✅ AFTER FIX WORKS:
+
+✓ Can refresh on any page
+✓ /admin page refreshable
+✓ Direct links work
+✓ No MIME errors
+✓ Browser back/forward work
+
+╔══════════════════════════════════════════════════════════════╗
+║  Upload deployment_package/ → public_html/ and clear cache!  ║
+╚══════════════════════════════════════════════════════════════╝

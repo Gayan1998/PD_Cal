@@ -1,0 +1,79 @@
+# Purple Engineering - Pressure Drop Calculator
+# Root .htaccess Configuration
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Allow CORS for API requests
+<IfModule mod_headers.c>
+    # Set CORS headers dynamically based on origin
+    SetEnvIf Origin "^https?://(www\.)?(cal)\.prpl\.com\.au$" CORS_ALLOWED_ORIGIN=$0
+    SetEnvIf Origin "^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$" CORS_ALLOWED_ORIGIN=$0
+    
+    Header always set Access-Control-Allow-Origin "%{CORS_ALLOWED_ORIGIN}e" env=CORS_ALLOWED_ORIGIN
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header always set Access-Control-Allow-Credentials "true"
+    Header always set Vary "Origin"
+</IfModule>
+
+# Handle preflight OPTIONS requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L,E=HTTP_ORIGIN:%{HTTP:Origin}]
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Set correct MIME types for static files
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType text/css css
+    AddType image/svg+xml svg
+    AddType application/json json
+    AddType font/woff woff
+    AddType font/woff2 woff2
+</IfModule>
+
+# PHP Settings (if allowed by hosting)
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(env|ini|log|sh|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# React Router - Frontend routing (IMPORTANT: Must be AFTER all other rules)
+<IfModule mod_rewrite.c>
+    # Don't rewrite files or directories that exist
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Don't rewrite if path starts with /static/ (CSS, JS, images)
+    RewriteCond %{REQUEST_URI} !^/static/ [NC]
+    
+    # Don't rewrite backend API requests
+    RewriteCond %{REQUEST_URI} !^/backend/ [NC]
+    
+    # Don't rewrite common static file extensions as extra safety
+    RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|json|map)$ [NC]
+    
+    # Rewrite everything else to index.html for React Router
+    RewriteRule . /index.html [L]
+</IfModule>
+
+# Force HTTPS (uncomment if you have SSL)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Custom error pages (optional)
+# ErrorDocument 404 /404.php
+# ErrorDocument 500 /500.php

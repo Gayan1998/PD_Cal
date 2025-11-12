@@ -1,0 +1,28 @@
+# React Router fallback - Handle client-side routing
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Don't rewrite files or directories that exist
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Don't rewrite static files (js, css, images, etc.)
+  RewriteCond %{REQUEST_URI} !^/static/
+  
+  # Don't rewrite backend API requests
+  RewriteCond %{REQUEST_URI} !^/backend/
+  
+  # Rewrite everything else to index.html for React Router
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Leverage browser caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresDefault "access plus 1 week"
+</IfModule>
